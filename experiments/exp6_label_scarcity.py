@@ -8,7 +8,7 @@ using only the supervision available at that fraction. Methods that use no
 anomaly labels are fitted once and repeated across fractions. The number of
 non-self components actually fitted (n_P1) is recorded.
 
-Environment variables: EXP6_DATASETS, EXP6_TAG, EXP6_MIN_ANOM, DPNSA_SEEDS,
+Environment variables: EXP6_DATASETS, EXP6_METHODS, EXP6_TAG, EXP6_MIN_ANOM, DPNSA_SEEDS,
 DPNSA_M, DPNSA_K_GRID, DPNSA_M_SELECT, MSSVDD_K. Partial runs are merged
 with --merge.
 """
@@ -77,12 +77,23 @@ ALL_DATASETS = {
     "CreditCard": lambda seed: prepare_creditcard(CREDIT_PATH, seed=seed),
 }
 
+# Datasets added in the revision (ADBench, comment 7): only when named in
+# EXP6_DATASETS, so the default run is still the one of the paper.
+from dpnsa.datasets_extra import EXTRA_DATASETS  # noqa: E402
+ALL_DATASETS.update({k: v for k, v in EXTRA_DATASETS.items() if k in DS_FILTER})
+
 TAG_MAIN = "DP-NSA"
 TAG_SELF = "DP-NSA (self-only)"
 TAG_ONEC = "DP-NSA (lambda=0)"
 
 SUPERVISED = ["DP-NSA", "XGBoost", "TabularResNet", "DeepSAD", "DevNet"]
 INVARIANT = [TAG_ONEC, "Deep SVDD", "Deep MS-SVDD", "iForest", "OCSVM"]
+# Optional subset of methods (revision: lets a heavy dataset be split by method)
+# (names compared without spaces: "DP-NSA(lambda=0)" selects "DP-NSA (lambda=0)")
+_MF = [m.replace(" ", "") for m in os.environ.get("EXP6_METHODS", "").split(",") if m.strip()]
+if _MF:
+    SUPERVISED = [m for m in SUPERVISED if m.replace(" ", "") in _MF]
+    INVARIANT = [m for m in INVARIANT if m.replace(" ", "") in _MF]
 
 
 def subsample_anomalies(ytr, frac, seed):

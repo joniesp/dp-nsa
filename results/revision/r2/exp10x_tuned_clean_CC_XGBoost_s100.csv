@@ -1,0 +1,4 @@
+Dataset,Frac,Seed,n_anom_train,n_anom_cal,d_in,Error,n_unlab_anom_train,Contam,PLE,GroupSplit,Method,Config,n_configs,seconds,AUROC,AUPRC,TPR_FPR1,TPR_FPR5
+CreditCard,1.0,100,295,99,29,,0,0,0,0,XGBoost,"{'max_depth': 6, 'learning_rate': 0.05, 'n_estimators': 400}",8,14.428329229354858,0.970574438976491,0.8325399808653134,0.8673469387755102,0.8877551020408163
+CreditCard,0.1,100,30,10,29,,0,0,0,0,XGBoost,"{'max_depth': 3, 'learning_rate': 0.3, 'n_estimators': 100}",8,11.509187698364258,0.9405538312680164,0.7935011786364492,0.8469387755102041,0.8673469387755102
+CreditCard,0.01,100,5,5,29,,0,0,0,0,XGBoost,"{'max_depth': 6, 'learning_rate': 0.3, 'n_estimators': 400}",8,8.888840675354004,0.955509314023865,0.6497508208316893,0.8163265306122449,0.8673469387755102

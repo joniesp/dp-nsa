@@ -6,7 +6,7 @@
 #   scripts/run_experiment.sh exp1 "CreditCard" "Shuttle" "Mammography,Annthyroid"
 #   GPU_ID=0 THREADS=12 scripts/run_experiment.sh exp6 "Musk" "Satimage"
 #
-# Experiments: exp1 exp2 exp5 exp6 exp7 (the groups used for the paper are
+# Experiments: exp1 exp2 exp5 exp6 exp7 exp10 (the groups used for the paper are
 # listed in README.md). When every group has finished, merge the per-group
 # files with:  python experiments/<script>.py --merge
 #
@@ -19,7 +19,7 @@
 set -u
 cd "$(dirname "$0")/.."
 
-EXP="${1:?usage: run_experiment.sh <exp1|exp2|exp5|exp6|exp7> <group> [<group> ...]}"
+EXP="${1:?usage: run_experiment.sh <exp1|exp2|exp5|exp6|exp7|exp10> <group> [<group> ...]}"
 shift
 case "$EXP" in
   exp1) SCRIPT=experiments/exp1_benchmark.py ;;
@@ -27,6 +27,7 @@ case "$EXP" in
   exp5) SCRIPT=experiments/exp5_granularity.py ;;
   exp6) SCRIPT=experiments/exp6_label_scarcity.py ;;
   exp7) SCRIPT=experiments/exp7_shrinkage.py ;;
+  exp10) SCRIPT=experiments/exp10_matched_tuning.py ;;
   *) echo "unknown experiment: $EXP"; exit 1 ;;
 esac
 [ "$#" -ge 1 ] || { echo "give at least one dataset group"; exit 1; }

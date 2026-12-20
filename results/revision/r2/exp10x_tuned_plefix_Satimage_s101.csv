@@ -1,0 +1,5 @@
+Dataset,Frac,Seed,n_anom_train,n_anom_cal,d_in,Error,n_unlab_anom_train,Contam,PLE,GroupSplit,Method,Config,n_configs,seconds,AUROC,AUPRC,TPR_FPR1,TPR_FPR5
+Satimage,1.0,101,43,14,569,,0,0,1,0,DP-NSA (grid8),"{'k': 1, 'q': 0.8, 'alpha': 0.01}",8,41.54500222206116,0.9996263544650641,0.9761009667024705,1.0,1.0
+Satimage,1.0,101,43,14,569,,0,0,1,0,"DP-NSA (grid8, self-only)","{'k': 3, 'q': 0.8, 'alpha': 0.1}",8,41.54500222206116,1.0,1.0,1.0,1.0
+Satimage,0.01,101,5,5,569,,0,0,1,0,DP-NSA (grid8),"{'k': 1, 'q': 0.8, 'alpha': 0.01}",8,28.762115716934204,0.9961389961389961,0.8846503717766176,0.8571428571428571,1.0
+Satimage,0.01,101,5,5,569,,0,0,1,0,"DP-NSA (grid8, self-only)","{'k': 1, 'q': 0.8, 'alpha': 0.01}",8,28.762115716934204,0.9992527089301283,0.9551386113886113,1.0,1.0

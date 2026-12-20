@@ -44,7 +44,11 @@ class NSARepV23Ensemble:
                  seed_start=1337,
                  score_mode='self_only',
                  loss_mode='paper',
-                 device=None):
+                 device=None,
+                 **clone_kwargs):
+        """clone_kwargs are passed to every clone (revision options of
+        NSARepV2Ellipsoid: eps, refit_every, var_reg, var_gamma, pretrain,
+        pretrain_epochs, trace; alpha also accepts 'lw' or 'oas')."""
 
         self.n_estimators = n_estimators
         self.seed_start = seed_start
@@ -68,6 +72,7 @@ class NSARepV23Ensemble:
             "n_blocks": n_blocks, "d_hidden": d_hidden, "dropout": dropout,
             "epochs": epochs, "q": q, "lr": lr, "bs": bs,
         }
+        self.clone_kwargs = dict(clone_kwargs)
         self.models = []
 
     # ------------------------------------------------------------------ fit
@@ -106,6 +111,7 @@ class NSARepV23Ensemble:
                 device=self.device,
                 score_mode=self.score_mode,
                 loss_mode=self.loss_mode,
+                **self.clone_kwargs,
             )
             model.fit(X, y)
             self.models.append(model)
@@ -124,6 +130,11 @@ class NSARepV23Ensemble:
         if not self.models:
             raise RuntimeError("The ensemble is not fitted (call fit first).")
         return np.stack([m.score(X, mode=mode) for m in self.models], axis=0)
+
+    @property
+    def traces(self):
+        """Re-estimation diagnostics of every clone (trace=True), one list per clone."""
+        return [m.trace_ for m in self.models]
 
     # ----------------------------------------------------------------- info
     def describe(self):

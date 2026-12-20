@@ -16,3 +16,11 @@ data/*
 results/runs/
 results/smoke/
 /logs/
+
+# private sync with the server (holds the server address)
+scripts/sync.py
+
+# generated outputs
+paper_rev/
+paper_final/
+paper_final.zip

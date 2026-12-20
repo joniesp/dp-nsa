@@ -1,0 +1,13 @@
+Dataset,Frac,Seed,n_anom_train,n_anom_cal,d_in,Error,n_unlab_anom_train,Contam,PLE,GroupSplit,Method,Config,n_configs,seconds,AUROC,AUPRC,TPR_FPR1,TPR_FPR5
+Ionosphere,1.0,100,76,25,444,,0,0,1,0,DP-NSA (grid8),"{'k': 1, 'q': 0.8, 'alpha': 0.1}",8.0,31.701224088668823,0.9260869565217392,0.9149388771096341,0.68,0.76
+Ionosphere,1.0,100,76,25,444,,0,0,1,0,"DP-NSA (grid8, self-only)","{'k': 1, 'q': 0.8, 'alpha': 0.1}",8.0,31.701224088668823,0.9408695652173913,0.9185914430005699,0.64,0.76
+Ionosphere,1.0,101,76,25,444,RuntimeError: mat1 and mat2 shapes cannot be multiplied (52x443 and 444x128),0,0,1,0,DP-NSA-grid8,,,0.041664838790893555,,,,
+Ionosphere,1.0,102,76,25,444,RuntimeError: mat1 and mat2 shapes cannot be multiplied (52x442 and 444x128),0,0,1,0,DP-NSA-grid8,,,0.03907489776611328,,,,
+Ionosphere,1.0,103,76,25,444,RuntimeError: mat1 and mat2 shapes cannot be multiplied (52x441 and 444x128),0,0,1,0,DP-NSA-grid8,,,0.038024187088012695,,,,
+Ionosphere,1.0,104,76,25,444,RuntimeError: mat1 and mat2 shapes cannot be multiplied (52x446 and 444x128),0,0,1,0,DP-NSA-grid8,,,0.03952288627624512,,,,
+Ionosphere,0.01,100,5,5,444,,0,0,1,0,DP-NSA (grid8),"{'k': 1, 'q': 0.95, 'alpha': 0.1}",8.0,30.955218076705933,0.8695652173913043,0.8423108383941444,0.56,0.6
+Ionosphere,0.01,100,5,5,444,,0,0,1,0,"DP-NSA (grid8, self-only)","{'k': 1, 'q': 0.95, 'alpha': 0.01}",8.0,30.955218076705933,0.9426086956521739,0.923135953993097,0.68,0.72
+Ionosphere,0.01,101,5,5,444,RuntimeError: mat1 and mat2 shapes cannot be multiplied (34x443 and 444x128),0,0,1,0,DP-NSA-grid8,,,0.02058863639831543,,,,
+Ionosphere,0.01,102,5,5,444,RuntimeError: mat1 and mat2 shapes cannot be multiplied (34x442 and 444x128),0,0,1,0,DP-NSA-grid8,,,0.020910978317260742,,,,
+Ionosphere,0.01,103,5,5,444,RuntimeError: mat1 and mat2 shapes cannot be multiplied (34x441 and 444x128),0,0,1,0,DP-NSA-grid8,,,0.020375967025756836,,,,
+Ionosphere,0.01,104,5,5,444,RuntimeError: mat1 and mat2 shapes cannot be multiplied (34x446 and 444x128),0,0,1,0,DP-NSA-grid8,,,0.025366783142089844,,,,

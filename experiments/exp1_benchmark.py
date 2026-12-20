@@ -9,7 +9,8 @@ with CUDA synchronisation. The spectral diagnostics of the latent covariance
 (effective rank) are recorded for every DP-NSA fit. Errors are recorded in
 the 'Error' column instead of being hidden.
 
-Environment variables: EXP1_DATASETS (comma-separated subset), EXP1_TAG
+Environment variables: EXP1_DATASETS (comma-separated subset), EXP1_METHODS
+(subset of methods), EXP1_TAG
 (name of the partial CSV), DPNSA_SEEDS, DPNSA_K_GRID, DPNSA_M,
 DPNSA_M_SELECT, MSSVDD_K. Partial runs are merged with --merge.
 """
@@ -65,6 +66,10 @@ TAG = os.environ.get("EXP1_TAG", "all")
 DS_FILTER = [d.strip() for d in os.environ.get("EXP1_DATASETS", "").split(",")
              if d.strip()]
 OUT_CSV = os.path.join(RESULTS_DIR, f"exp1_benchmark_{TAG}.csv")
+# Optional subset of methods (revision: lets a heavy dataset be split by method)
+# (names compared without spaces: "DeepSVDD" selects "Deep SVDD")
+METHOD_FILTER = [m.replace(" ", "") for m in os.environ.get("EXP1_METHODS", "").split(",")
+                 if m.strip()]
 
 DATASETS = {
     "Annthyroid": prepare_annthyroid,
@@ -78,6 +83,11 @@ DATASETS = {
     "Shuttle": prepare_shuttle,
     "CreditCard": lambda seed: prepare_creditcard(CREDIT_PATH, seed=seed),
 }
+
+# Datasets added in the revision (ADBench, comment 7): only when named in
+# EXP1_DATASETS, so the default run is still the one of the paper.
+from dpnsa.datasets_extra import EXTRA_DATASETS  # noqa: E402
+DATASETS.update({k: v for k, v in EXTRA_DATASETS.items() if k in DS_FILTER})
 
 SUPERVISED = {"DP-NSA", "XGBoost", "TabularResNet", "DeepSAD", "DevNet"}
 # methods fitted on the normal class only
@@ -177,6 +187,8 @@ def run_benchmark():
             "DevNet":        lambda s: DevNetWrapper(input_dim=d_in, seed=s),
         }
 
+        if METHOD_FILTER:
+            models = {k: v for k, v in models.items() if k.replace(" ", "") in METHOD_FILTER}
         for m_name, factory in models.items():
             aucs, prs, lats, ks, spheres = [], [], [], [], []
 
@@ -272,7 +284,8 @@ def run_benchmark():
         # spectral summary of the dataset, to follow the run
         sp = pd.DataFrame(records)
         sp = sp[(sp.Dataset == ds_name) & (sp.Method == TAG_MAIN)]
-        if not sp.empty and not sp.r_ratio.isna().all():
+        sp = sp.dropna(subset=["r_ratio", "d_lat"])   # rows of failed fits carry no spectrum
+        if not sp.empty:
             print(f"    [spectrum] r_eff={sp.r_eff_mean.mean():.1f} of "
                   f"d_lat={int(sp.d_lat.iloc[0])}  "
                   f"ratio={sp.r_ratio.mean():.2f}  (d_in={d_in})")

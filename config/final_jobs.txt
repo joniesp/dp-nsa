@@ -1,0 +1,13 @@
+# Final evidence (2026-12): unseen anomaly types on ECG5000 and Annthyroid with their original classes.
+# Requires data/ecg5000/types.csv and data/annthyroid/types.csv: python scripts/build_type_labels.py
+# Run: nohup python scripts/run_queue.py config/final_jobs.txt --parallel 10 --gpus 0 > logs/queue_final.log 2>&1 &
+0.5   | exp15_types_ECG5000_s100           | REV_DATASETS=ECG5000 REV_TAG=types_ECG5000_s100 DPNSA_SEEDS=100                       | experiments/exp15_shift.py
+0.5   | exp15_types_ECG5000_s101           | REV_DATASETS=ECG5000 REV_TAG=types_ECG5000_s101 DPNSA_SEEDS=101                       | experiments/exp15_shift.py
+0.5   | exp15_types_ECG5000_s102           | REV_DATASETS=ECG5000 REV_TAG=types_ECG5000_s102 DPNSA_SEEDS=102                       | experiments/exp15_shift.py
+0.5   | exp15_types_ECG5000_s103           | REV_DATASETS=ECG5000 REV_TAG=types_ECG5000_s103 DPNSA_SEEDS=103                       | experiments/exp15_shift.py
+0.5   | exp15_types_ECG5000_s104           | REV_DATASETS=ECG5000 REV_TAG=types_ECG5000_s104 DPNSA_SEEDS=104                       | experiments/exp15_shift.py
+0.5   | exp15_types_Annthyroid_s100        | REV_DATASETS=Annthyroid REV_TAG=types_Annthyroid_s100 DPNSA_SEEDS=100                 | experiments/exp15_shift.py
+0.5   | exp15_types_Annthyroid_s101        | REV_DATASETS=Annthyroid REV_TAG=types_Annthyroid_s101 DPNSA_SEEDS=101                 | experiments/exp15_shift.py
+0.5   | exp15_types_Annthyroid_s102        | REV_DATASETS=Annthyroid REV_TAG=types_Annthyroid_s102 DPNSA_SEEDS=102                 | experiments/exp15_shift.py
+0.5   | exp15_types_Annthyroid_s103        | REV_DATASETS=Annthyroid REV_TAG=types_Annthyroid_s103 DPNSA_SEEDS=103                 | experiments/exp15_shift.py
+0.5   | exp15_types_Annthyroid_s104        | REV_DATASETS=Annthyroid REV_TAG=types_Annthyroid_s104 DPNSA_SEEDS=104                 | experiments/exp15_shift.py

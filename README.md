@@ -4,7 +4,7 @@
 
 Code, per-seed results and analysis scripts for
 
-> J. Domínguez, F. J. Serradilla. *Deep Polyclonal Immunity: Label-Efficient Anomaly Detection through Supervised Geometric Learning.* Submitted to *Neurocomputing*.
+> J. Domínguez, F. J. Serradilla. *Deep Polyclonal Immunity: Label-Efficient Anomaly Detection through Supervised Geometric Learning.* Under revision at *Information Sciences* (INS-D-26-15480).
 
 DP-NSA reformulates Negative Selection as a differentiable geometric problem: a residual encoder learns a latent space in which normality is covered by anisotropic ellipsoids with learned covariance, and labelled anomalies shape that region through a repulsion term. A polyclonal repertoire of such detectors is trained by gradient descent instead of rejection sampling.
 
@@ -83,3 +83,62 @@ See `CITATION.cff`. The archived release has a DOI on Zenodo: [DOI added at rele
 ## License
 
 MIT (see `LICENSE`). The datasets keep their original licenses.
+
+## Revision experiments (Information Sciences, INS-D-26-15480)
+
+Every analysis requested in the review is an independent job in
+`config/revision_jobs.txt`, run N at a time by `scripts/run_queue.py`:
+
+```bash
+python scripts/download_adbench.py                       # ADBench datasets (comment 7)
+nohup python scripts/run_queue.py config/revision_jobs.txt --parallel 10 --gpus 0 \
+    > logs/queue.log 2>&1 &
+python scripts/run_queue.py config/revision_jobs.txt --status
+python analysis/stats_revision.py                        # CIs and Cliff's delta (comment 7)
+```
+
+| Comment | Script | Output (results/runs/) |
+|---|---|---|
+| 1 alternating scheme | `experiments/exp11_convergence.py` | `exp11_convergence_results.csv`, `exp11_trace_results.csv.gz` |
+| 2 alpha, eps, Ledoit-Wolf / OAS | `experiments/exp12_covariance.py` | `exp12_covariance_results.csv`, `exp12_components_results.csv` |
+| 3 radius | `experiments/exp13_radius.py` | `exp13_radius_results.csv` |
+| 4 dimensional collapse | `experiments/exp14_rank.py` | `exp14_rank_results.csv` |
+| 5 matched tuning; minor 7 calibration | `experiments/exp10_matched_tuning.py` | `exp10_tuned_results.csv` |
+| 6 unseen types, temporal shift | `experiments/exp15_shift.py` | `exp15_shift_results.csv` |
+| 7 new datasets | `exp1_benchmark.py`, `exp10_matched_tuning.py` with the ADBench names | `exp1_benchmark_results.csv`, `exp10_tuned_results.csv` |
+| 8 pre-training; 10 self-supervised baselines | `experiments/exp16_pretrain_ssl.py` | `exp16_pretrain_ssl_results.csv` |
+| Annthyroid and ECG5000 anomaly types | `scripts/build_type_labels.py --download` | `data/<name>/types.csv` |
+
+Those are the comments of reviewer 5. The second round (reviewers 2 and 3) is the
+queue `config/r2_jobs.txt`, with variants of the matched protocol selected by
+environment variables and written to `exp10x_*` files:
+
+| Comment | Setting | Output (results/runs/) |
+|---|---|---|
+| R2.4 unlabelled anomalies kept in training | `EXP10_CONTAM=1` | `exp10x_tuned_contam_*.csv` |
+| R2.8 duplicate-aware partition | `DPNSA_GROUP_SPLIT=1` | `exp10x_tuned_group_*.csv` |
+| R2.12 recall at 1% and 5% FPR | always recorded (`TPR_FPR1`, `TPR_FPR5`) | `exp10x_tuned_clean_*.csv` |
+| R3.1 threshold (piecewise-linear) input encoding | `EXP10_PLE=1` | `exp10x_tuned_ple*.csv` |
+| R2.9 minimum Self component size | `DPNSA_MIN_COMP=3\|33\|100`, `exp17_reviewers.py --part mincomp` | `exp17_mincomp_*.csv` |
+| R2.10 ensemble attribution, stability, deletion test | `exp17_reviewers.py --part saliency` | `exp17_saliency*.csv` |
+
+`EXP10_FRACTIONS` restricts the labelling fractions. Tables S12–S16 and the
+`\dpRTwo...` macros: `python analysis/make_r2_tables.py --runs results/revision/r2`.
+
+### Regenerating the revised paper
+
+```bash
+python analysis/build_revision_results.py --frozen results/runs/frozen_20261204   # -> results/revision/
+python scripts/final_tables.py --frozen results/runs/frozen_20261204               # every table, figure and macro
+python -m pytest tests                                                             # compares with the manuscript
+```
+
+`results/revision/` (in the repository) is the result set of the revised paper and
+`results/revision/r2/` the second-round runs, with SHA256 sums; the frozen per-run set
+`frozen_20261204` is archived on Zenodo. `tests/reference/` holds the tables of the
+revised manuscript and `tests/reference_submitted/` those of the submitted version,
+which `results/paper/` still reproduces.
+
+The revision options of the model (`eps`, `alpha='lw'|'oas'`, `refit_every`,
+`var_reg`, `pretrain`, `trace`) default to the values of the submitted paper,
+which therefore reproduces unchanged.

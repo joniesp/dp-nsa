@@ -72,7 +72,8 @@ STYLE = {
     "OCSVM":              dict(color="#aeb6bf", marker=None, lw=1.4, z=3),
 }
 
-LABEL = {"DP-NSA (lambda=0)": "DP-NSA ($\\lambda{=}0$)"}
+LABEL = {"DP-NSA (lambda=0)": "DP-NSA ($\\lambda{=}0$)", "TabularResNet": "Tabular ResNet",
+         "DeepSAD": "Deep SAD"}
 
 DS_ORDER = ["CreditCard", "Satimage", "Mammography", "Musk", "Shuttle",
             "Annthyroid", "Arrhythmia", "Cardio", "Ionosphere", "ECG5000"]
@@ -159,7 +160,7 @@ def figura_1():
     ax.set_xticklabels(["1", "5", "10", "25", "50", "100"])
     ax.minorticks_off()
     ax.set_xlabel("Labelled anomalies retained for training (%)")
-    ax.set_ylabel("AUPRC, mean over 10 datasets")
+    ax.set_ylabel(f"AUPRC, mean over {ok.Dataset.nunique()} datasets")
     ax.set_title("(a) Performance under decreasing supervision", loc="left",
                  fontweight="bold")
     ax.legend(loc="upper left", ncol=2, columnspacing=1.0, handlelength=2.0,

@@ -1,0 +1,175 @@
+# Revision INS-D-26-15480: every experiment, as independent jobs.
+#   hours | name | ENV=VALUE ... | script        (hours = rough estimate, used for ordering)
+# Run:     nohup python scripts/run_queue.py config/revision_jobs.txt --parallel 10 > logs/queue.log 2>&1 &
+# Status:  python scripts/run_queue.py config/revision_jobs.txt --status
+# Heavy datasets (CreditCard, Shuttle, Census, Backdoor) are split by seed and/or method;
+# every split writes its own partial CSV (tag) and the queue merges them at the end.
+
+# ---- M5 + m7: matched tuning, calibration subsampled (exp10)
+0.8   | exp10_Annthyroid                   | EXP10_DATASETS=Annthyroid EXP10_TAG=Annthyroid                                                  | experiments/exp10_matched_tuning.py
+0.8   | exp10_Arrhythmia                   | EXP10_DATASETS=Arrhythmia EXP10_TAG=Arrhythmia                                                  | experiments/exp10_matched_tuning.py
+0.8   | exp10_Cardio                       | EXP10_DATASETS=Cardio EXP10_TAG=Cardio                                                          | experiments/exp10_matched_tuning.py
+0.8   | exp10_ECG5000                      | EXP10_DATASETS=ECG5000 EXP10_TAG=ECG5000                                                        | experiments/exp10_matched_tuning.py
+0.8   | exp10_Ionosphere                   | EXP10_DATASETS=Ionosphere EXP10_TAG=Ionosphere                                                  | experiments/exp10_matched_tuning.py
+0.8   | exp10_Mammography                  | EXP10_DATASETS=Mammography EXP10_TAG=Mammography                                                | experiments/exp10_matched_tuning.py
+0.8   | exp10_Musk                         | EXP10_DATASETS=Musk EXP10_TAG=Musk                                                              | experiments/exp10_matched_tuning.py
+0.8   | exp10_Satimage                     | EXP10_DATASETS=Satimage EXP10_TAG=Satimage                                                      | experiments/exp10_matched_tuning.py
+1.6   | exp10_Shuttle_DP-NSA               | EXP10_DATASETS=Shuttle EXP10_METHODS=DP-NSA EXP10_TAG=Shuttle_DP-NSA                            | experiments/exp10_matched_tuning.py
+0.5   | exp10_Shuttle_XGBoost              | EXP10_DATASETS=Shuttle EXP10_METHODS=XGBoost EXP10_TAG=Shuttle_XGBoost                          | experiments/exp10_matched_tuning.py
+3     | exp10_Shuttle_TabularResNet        | EXP10_DATASETS=Shuttle EXP10_METHODS=TabularResNet EXP10_TAG=Shuttle_TabularResNet              | experiments/exp10_matched_tuning.py
+3.5   | exp10_Shuttle_DeepSAD              | EXP10_DATASETS=Shuttle EXP10_METHODS=DeepSAD EXP10_TAG=Shuttle_DeepSAD                          | experiments/exp10_matched_tuning.py
+1.4   | exp10_CC_DP-NSA_s100               | EXP10_DATASETS=CreditCard EXP10_METHODS=DP-NSA EXP10_TAG=CC_DP-NSA_s100 DPNSA_SEEDS=100         | experiments/exp10_matched_tuning.py
+1.0   | exp10_CC_XGBoost_s100              | EXP10_DATASETS=CreditCard EXP10_METHODS=XGBoost EXP10_TAG=CC_XGBoost_s100 DPNSA_SEEDS=100       | experiments/exp10_matched_tuning.py
+2.5   | exp10_CC_TabularResNet_s100        | EXP10_DATASETS=CreditCard EXP10_METHODS=TabularResNet EXP10_TAG=CC_TabularResNet_s100 DPNSA_SEEDS=100 | experiments/exp10_matched_tuning.py
+3.0   | exp10_CC_DeepSAD_s100              | EXP10_DATASETS=CreditCard EXP10_METHODS=DeepSAD EXP10_TAG=CC_DeepSAD_s100 DPNSA_SEEDS=100       | experiments/exp10_matched_tuning.py
+1.4   | exp10_CC_DP-NSA_s101               | EXP10_DATASETS=CreditCard EXP10_METHODS=DP-NSA EXP10_TAG=CC_DP-NSA_s101 DPNSA_SEEDS=101         | experiments/exp10_matched_tuning.py
+1.0   | exp10_CC_XGBoost_s101              | EXP10_DATASETS=CreditCard EXP10_METHODS=XGBoost EXP10_TAG=CC_XGBoost_s101 DPNSA_SEEDS=101       | experiments/exp10_matched_tuning.py
+2.5   | exp10_CC_TabularResNet_s101        | EXP10_DATASETS=CreditCard EXP10_METHODS=TabularResNet EXP10_TAG=CC_TabularResNet_s101 DPNSA_SEEDS=101 | experiments/exp10_matched_tuning.py
+3.0   | exp10_CC_DeepSAD_s101              | EXP10_DATASETS=CreditCard EXP10_METHODS=DeepSAD EXP10_TAG=CC_DeepSAD_s101 DPNSA_SEEDS=101       | experiments/exp10_matched_tuning.py
+1.4   | exp10_CC_DP-NSA_s102               | EXP10_DATASETS=CreditCard EXP10_METHODS=DP-NSA EXP10_TAG=CC_DP-NSA_s102 DPNSA_SEEDS=102         | experiments/exp10_matched_tuning.py
+1.0   | exp10_CC_XGBoost_s102              | EXP10_DATASETS=CreditCard EXP10_METHODS=XGBoost EXP10_TAG=CC_XGBoost_s102 DPNSA_SEEDS=102       | experiments/exp10_matched_tuning.py
+2.5   | exp10_CC_TabularResNet_s102        | EXP10_DATASETS=CreditCard EXP10_METHODS=TabularResNet EXP10_TAG=CC_TabularResNet_s102 DPNSA_SEEDS=102 | experiments/exp10_matched_tuning.py
+3.0   | exp10_CC_DeepSAD_s102              | EXP10_DATASETS=CreditCard EXP10_METHODS=DeepSAD EXP10_TAG=CC_DeepSAD_s102 DPNSA_SEEDS=102       | experiments/exp10_matched_tuning.py
+1.4   | exp10_CC_DP-NSA_s103               | EXP10_DATASETS=CreditCard EXP10_METHODS=DP-NSA EXP10_TAG=CC_DP-NSA_s103 DPNSA_SEEDS=103         | experiments/exp10_matched_tuning.py
+1.0   | exp10_CC_XGBoost_s103              | EXP10_DATASETS=CreditCard EXP10_METHODS=XGBoost EXP10_TAG=CC_XGBoost_s103 DPNSA_SEEDS=103       | experiments/exp10_matched_tuning.py
+2.5   | exp10_CC_TabularResNet_s103        | EXP10_DATASETS=CreditCard EXP10_METHODS=TabularResNet EXP10_TAG=CC_TabularResNet_s103 DPNSA_SEEDS=103 | experiments/exp10_matched_tuning.py
+3.0   | exp10_CC_DeepSAD_s103              | EXP10_DATASETS=CreditCard EXP10_METHODS=DeepSAD EXP10_TAG=CC_DeepSAD_s103 DPNSA_SEEDS=103       | experiments/exp10_matched_tuning.py
+1.4   | exp10_CC_DP-NSA_s104               | EXP10_DATASETS=CreditCard EXP10_METHODS=DP-NSA EXP10_TAG=CC_DP-NSA_s104 DPNSA_SEEDS=104         | experiments/exp10_matched_tuning.py
+1.0   | exp10_CC_XGBoost_s104              | EXP10_DATASETS=CreditCard EXP10_METHODS=XGBoost EXP10_TAG=CC_XGBoost_s104 DPNSA_SEEDS=104       | experiments/exp10_matched_tuning.py
+2.5   | exp10_CC_TabularResNet_s104        | EXP10_DATASETS=CreditCard EXP10_METHODS=TabularResNet EXP10_TAG=CC_TabularResNet_s104 DPNSA_SEEDS=104 | experiments/exp10_matched_tuning.py
+3.0   | exp10_CC_DeepSAD_s104              | EXP10_DATASETS=CreditCard EXP10_METHODS=DeepSAD EXP10_TAG=CC_DeepSAD_s104 DPNSA_SEEDS=104       | experiments/exp10_matched_tuning.py
+
+# ---- M1: convergence of the alternating scheme (exp11)
+0.3   | exp11_Annthyroid                   | REV_DATASETS=Annthyroid REV_TAG=Annthyroid                                                      | experiments/exp11_convergence.py
+0.3   | exp11_Arrhythmia                   | REV_DATASETS=Arrhythmia REV_TAG=Arrhythmia                                                      | experiments/exp11_convergence.py
+0.3   | exp11_Cardio                       | REV_DATASETS=Cardio REV_TAG=Cardio                                                              | experiments/exp11_convergence.py
+0.3   | exp11_ECG5000                      | REV_DATASETS=ECG5000 REV_TAG=ECG5000                                                            | experiments/exp11_convergence.py
+0.3   | exp11_Ionosphere                   | REV_DATASETS=Ionosphere REV_TAG=Ionosphere                                                      | experiments/exp11_convergence.py
+0.3   | exp11_Mammography                  | REV_DATASETS=Mammography REV_TAG=Mammography                                                    | experiments/exp11_convergence.py
+0.3   | exp11_Musk                         | REV_DATASETS=Musk REV_TAG=Musk                                                                  | experiments/exp11_convergence.py
+0.3   | exp11_Satimage                     | REV_DATASETS=Satimage REV_TAG=Satimage                                                          | experiments/exp11_convergence.py
+2.0   | exp11_Shuttle                      | REV_DATASETS=Shuttle REV_TAG=Shuttle                                                            | experiments/exp11_convergence.py
+1.6   | exp11_CC_s100                      | REV_DATASETS=CreditCard REV_TAG=CC_s100 DPNSA_SEEDS=100                                         | experiments/exp11_convergence.py
+1.6   | exp11_CC_s101                      | REV_DATASETS=CreditCard REV_TAG=CC_s101 DPNSA_SEEDS=101                                         | experiments/exp11_convergence.py
+1.6   | exp11_CC_s102                      | REV_DATASETS=CreditCard REV_TAG=CC_s102 DPNSA_SEEDS=102                                         | experiments/exp11_convergence.py
+1.6   | exp11_CC_s103                      | REV_DATASETS=CreditCard REV_TAG=CC_s103 DPNSA_SEEDS=103                                         | experiments/exp11_convergence.py
+1.6   | exp11_CC_s104                      | REV_DATASETS=CreditCard REV_TAG=CC_s104 DPNSA_SEEDS=104                                         | experiments/exp11_convergence.py
+
+# ---- M2: alpha x eps grid (part A on Arrhythmia, Musk, Mammography) and LW/OAS (part B, all)
+0.2   | exp12_Annthyroid                   | REV_DATASETS=Annthyroid REV_TAG=Annthyroid                                                      | experiments/exp12_covariance.py
+1.0   | exp12_Arrhythmia                   | REV_DATASETS=Arrhythmia REV_TAG=Arrhythmia                                                      | experiments/exp12_covariance.py
+0.2   | exp12_Cardio                       | REV_DATASETS=Cardio REV_TAG=Cardio                                                              | experiments/exp12_covariance.py
+0.2   | exp12_ECG5000                      | REV_DATASETS=ECG5000 REV_TAG=ECG5000                                                            | experiments/exp12_covariance.py
+0.2   | exp12_Ionosphere                   | REV_DATASETS=Ionosphere REV_TAG=Ionosphere                                                      | experiments/exp12_covariance.py
+1.0   | exp12_Mammography                  | REV_DATASETS=Mammography REV_TAG=Mammography                                                    | experiments/exp12_covariance.py
+1.0   | exp12_Musk                         | REV_DATASETS=Musk REV_TAG=Musk                                                                  | experiments/exp12_covariance.py
+0.2   | exp12_Satimage                     | REV_DATASETS=Satimage REV_TAG=Satimage                                                          | experiments/exp12_covariance.py
+0.6   | exp12_Shuttle                      | REV_DATASETS=Shuttle REV_TAG=Shuttle                                                            | experiments/exp12_covariance.py
+0.5   | exp12_CC_s100                      | REV_DATASETS=CreditCard REV_TAG=CC_s100 DPNSA_SEEDS=100                                         | experiments/exp12_covariance.py
+0.5   | exp12_CC_s101                      | REV_DATASETS=CreditCard REV_TAG=CC_s101 DPNSA_SEEDS=101                                         | experiments/exp12_covariance.py
+0.5   | exp12_CC_s102                      | REV_DATASETS=CreditCard REV_TAG=CC_s102 DPNSA_SEEDS=102                                         | experiments/exp12_covariance.py
+0.5   | exp12_CC_s103                      | REV_DATASETS=CreditCard REV_TAG=CC_s103 DPNSA_SEEDS=103                                         | experiments/exp12_covariance.py
+0.5   | exp12_CC_s104                      | REV_DATASETS=CreditCard REV_TAG=CC_s104 DPNSA_SEEDS=104                                         | experiments/exp12_covariance.py
+
+# ---- M3: radius (fixed q, contamination-aware, conformal; calibration-selected in the summary)
+0.2   | exp13_Annthyroid                   | REV_DATASETS=Annthyroid REV_TAG=Annthyroid                                                      | experiments/exp13_radius.py
+0.2   | exp13_Arrhythmia                   | REV_DATASETS=Arrhythmia REV_TAG=Arrhythmia                                                      | experiments/exp13_radius.py
+0.2   | exp13_Cardio                       | REV_DATASETS=Cardio REV_TAG=Cardio                                                              | experiments/exp13_radius.py
+0.2   | exp13_ECG5000                      | REV_DATASETS=ECG5000 REV_TAG=ECG5000                                                            | experiments/exp13_radius.py
+0.2   | exp13_Ionosphere                   | REV_DATASETS=Ionosphere REV_TAG=Ionosphere                                                      | experiments/exp13_radius.py
+0.2   | exp13_Mammography                  | REV_DATASETS=Mammography REV_TAG=Mammography                                                    | experiments/exp13_radius.py
+0.2   | exp13_Musk                         | REV_DATASETS=Musk REV_TAG=Musk                                                                  | experiments/exp13_radius.py
+0.2   | exp13_Satimage                     | REV_DATASETS=Satimage REV_TAG=Satimage                                                          | experiments/exp13_radius.py
+0.8   | exp13_Shuttle                      | REV_DATASETS=Shuttle REV_TAG=Shuttle                                                            | experiments/exp13_radius.py
+0.7   | exp13_CC_s100                      | REV_DATASETS=CreditCard REV_TAG=CC_s100 DPNSA_SEEDS=100                                         | experiments/exp13_radius.py
+0.7   | exp13_CC_s101                      | REV_DATASETS=CreditCard REV_TAG=CC_s101 DPNSA_SEEDS=101                                         | experiments/exp13_radius.py
+0.7   | exp13_CC_s102                      | REV_DATASETS=CreditCard REV_TAG=CC_s102 DPNSA_SEEDS=102                                         | experiments/exp13_radius.py
+0.7   | exp13_CC_s103                      | REV_DATASETS=CreditCard REV_TAG=CC_s103 DPNSA_SEEDS=103                                         | experiments/exp13_radius.py
+0.7   | exp13_CC_s104                      | REV_DATASETS=CreditCard REV_TAG=CC_s104 DPNSA_SEEDS=104                                         | experiments/exp13_radius.py
+
+# ---- M4: variance/covariance regulariser and linear probes
+0.2   | exp14_Annthyroid                   | REV_DATASETS=Annthyroid REV_TAG=Annthyroid                                                      | experiments/exp14_rank.py
+0.2   | exp14_Arrhythmia                   | REV_DATASETS=Arrhythmia REV_TAG=Arrhythmia                                                      | experiments/exp14_rank.py
+0.2   | exp14_Cardio                       | REV_DATASETS=Cardio REV_TAG=Cardio                                                              | experiments/exp14_rank.py
+0.2   | exp14_ECG5000                      | REV_DATASETS=ECG5000 REV_TAG=ECG5000                                                            | experiments/exp14_rank.py
+0.2   | exp14_Ionosphere                   | REV_DATASETS=Ionosphere REV_TAG=Ionosphere                                                      | experiments/exp14_rank.py
+0.2   | exp14_Mammography                  | REV_DATASETS=Mammography REV_TAG=Mammography                                                    | experiments/exp14_rank.py
+0.2   | exp14_Musk                         | REV_DATASETS=Musk REV_TAG=Musk                                                                  | experiments/exp14_rank.py
+0.2   | exp14_Satimage                     | REV_DATASETS=Satimage REV_TAG=Satimage                                                          | experiments/exp14_rank.py
+0.7   | exp14_Shuttle                      | REV_DATASETS=Shuttle REV_TAG=Shuttle                                                            | experiments/exp14_rank.py
+0.6   | exp14_CC_s100                      | REV_DATASETS=CreditCard REV_TAG=CC_s100 DPNSA_SEEDS=100                                         | experiments/exp14_rank.py
+0.6   | exp14_CC_s101                      | REV_DATASETS=CreditCard REV_TAG=CC_s101 DPNSA_SEEDS=101                                         | experiments/exp14_rank.py
+0.6   | exp14_CC_s102                      | REV_DATASETS=CreditCard REV_TAG=CC_s102 DPNSA_SEEDS=102                                         | experiments/exp14_rank.py
+0.6   | exp14_CC_s103                      | REV_DATASETS=CreditCard REV_TAG=CC_s103 DPNSA_SEEDS=103                                         | experiments/exp14_rank.py
+0.6   | exp14_CC_s104                      | REV_DATASETS=CreditCard REV_TAG=CC_s104 DPNSA_SEEDS=104                                         | experiments/exp14_rank.py
+
+# ---- M6: unseen anomaly types and temporal shift
+0.4   | exp15_types_ECG5000                | REV_DATASETS=ECG5000 REV_TAG=types_ECG5000                                                      | experiments/exp15_shift.py
+0.4   | exp15_types_Cardio                 | REV_DATASETS=Cardio REV_TAG=types_Cardio                                                        | experiments/exp15_shift.py
+0.4   | exp15_types_Arrhythmia             | REV_DATASETS=Arrhythmia REV_TAG=types_Arrhythmia                                                | experiments/exp15_shift.py
+0.4   | exp15_types_Annthyroid             | REV_DATASETS=Annthyroid REV_TAG=types_Annthyroid                                                | experiments/exp15_shift.py
+0.8   | exp15_types_Shuttle_s100           | REV_DATASETS=Shuttle REV_TAG=types_Shuttle_s100 DPNSA_SEEDS=100                                 | experiments/exp15_shift.py
+0.8   | exp15_types_Shuttle_s101           | REV_DATASETS=Shuttle REV_TAG=types_Shuttle_s101 DPNSA_SEEDS=101                                 | experiments/exp15_shift.py
+0.8   | exp15_types_Shuttle_s102           | REV_DATASETS=Shuttle REV_TAG=types_Shuttle_s102 DPNSA_SEEDS=102                                 | experiments/exp15_shift.py
+0.8   | exp15_types_Shuttle_s103           | REV_DATASETS=Shuttle REV_TAG=types_Shuttle_s103 DPNSA_SEEDS=103                                 | experiments/exp15_shift.py
+0.8   | exp15_types_Shuttle_s104           | REV_DATASETS=Shuttle REV_TAG=types_Shuttle_s104 DPNSA_SEEDS=104                                 | experiments/exp15_shift.py
+0.8   | exp15_temporal_CC_s100             | EXP15_MODE=temporal REV_TAG=temporal_s100 DPNSA_SEEDS=100                                       | experiments/exp15_shift.py
+0.8   | exp15_temporal_CC_s101             | EXP15_MODE=temporal REV_TAG=temporal_s101 DPNSA_SEEDS=101                                       | experiments/exp15_shift.py
+0.8   | exp15_temporal_CC_s102             | EXP15_MODE=temporal REV_TAG=temporal_s102 DPNSA_SEEDS=102                                       | experiments/exp15_shift.py
+0.8   | exp15_temporal_CC_s103             | EXP15_MODE=temporal REV_TAG=temporal_s103 DPNSA_SEEDS=103                                       | experiments/exp15_shift.py
+0.8   | exp15_temporal_CC_s104             | EXP15_MODE=temporal REV_TAG=temporal_s104 DPNSA_SEEDS=104                                       | experiments/exp15_shift.py
+
+# ---- M8 + M10: pre-trained encoder and self-supervised baselines under scarcity
+0.8   | exp16_Annthyroid                   | REV_DATASETS=Annthyroid REV_TAG=Annthyroid                                                      | experiments/exp16_pretrain_ssl.py
+0.8   | exp16_Arrhythmia                   | REV_DATASETS=Arrhythmia REV_TAG=Arrhythmia                                                      | experiments/exp16_pretrain_ssl.py
+0.8   | exp16_Cardio                       | REV_DATASETS=Cardio REV_TAG=Cardio                                                              | experiments/exp16_pretrain_ssl.py
+0.8   | exp16_ECG5000                      | REV_DATASETS=ECG5000 REV_TAG=ECG5000                                                            | experiments/exp16_pretrain_ssl.py
+0.8   | exp16_Ionosphere                   | REV_DATASETS=Ionosphere REV_TAG=Ionosphere                                                      | experiments/exp16_pretrain_ssl.py
+0.8   | exp16_Mammography                  | REV_DATASETS=Mammography REV_TAG=Mammography                                                    | experiments/exp16_pretrain_ssl.py
+0.8   | exp16_Musk                         | REV_DATASETS=Musk REV_TAG=Musk                                                                  | experiments/exp16_pretrain_ssl.py
+0.8   | exp16_Satimage                     | REV_DATASETS=Satimage REV_TAG=Satimage                                                          | experiments/exp16_pretrain_ssl.py
+1.0   | exp16_Shuttle_s100                 | REV_DATASETS=Shuttle REV_TAG=Shuttle_s100 DPNSA_SEEDS=100                                       | experiments/exp16_pretrain_ssl.py
+1.0   | exp16_Shuttle_s101                 | REV_DATASETS=Shuttle REV_TAG=Shuttle_s101 DPNSA_SEEDS=101                                       | experiments/exp16_pretrain_ssl.py
+1.0   | exp16_Shuttle_s102                 | REV_DATASETS=Shuttle REV_TAG=Shuttle_s102 DPNSA_SEEDS=102                                       | experiments/exp16_pretrain_ssl.py
+1.0   | exp16_Shuttle_s103                 | REV_DATASETS=Shuttle REV_TAG=Shuttle_s103 DPNSA_SEEDS=103                                       | experiments/exp16_pretrain_ssl.py
+1.0   | exp16_Shuttle_s104                 | REV_DATASETS=Shuttle REV_TAG=Shuttle_s104 DPNSA_SEEDS=104                                       | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA_s100               | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA REV_TAG=CC_DP-NSA_s100 DPNSA_SEEDS=100             | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA+DAE_s100           | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA+DAE REV_TAG=CC_DP-NSA+DAE_s100 DPNSA_SEEDS=100     | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA+SCARF_s100         | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA+SCARF REV_TAG=CC_DP-NSA+SCARF_s100 DPNSA_SEEDS=100 | experiments/exp16_pretrain_ssl.py
+0.8   | exp16_CC_SSL_s100                  | REV_DATASETS=CreditCard EXP16_METHODS=DAE,DAE+FT,SCARF+FT REV_TAG=CC_SSL_s100 DPNSA_SEEDS=100   | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA_s101               | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA REV_TAG=CC_DP-NSA_s101 DPNSA_SEEDS=101             | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA+DAE_s101           | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA+DAE REV_TAG=CC_DP-NSA+DAE_s101 DPNSA_SEEDS=101     | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA+SCARF_s101         | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA+SCARF REV_TAG=CC_DP-NSA+SCARF_s101 DPNSA_SEEDS=101 | experiments/exp16_pretrain_ssl.py
+0.8   | exp16_CC_SSL_s101                  | REV_DATASETS=CreditCard EXP16_METHODS=DAE,DAE+FT,SCARF+FT REV_TAG=CC_SSL_s101 DPNSA_SEEDS=101   | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA_s102               | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA REV_TAG=CC_DP-NSA_s102 DPNSA_SEEDS=102             | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA+DAE_s102           | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA+DAE REV_TAG=CC_DP-NSA+DAE_s102 DPNSA_SEEDS=102     | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA+SCARF_s102         | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA+SCARF REV_TAG=CC_DP-NSA+SCARF_s102 DPNSA_SEEDS=102 | experiments/exp16_pretrain_ssl.py
+0.8   | exp16_CC_SSL_s102                  | REV_DATASETS=CreditCard EXP16_METHODS=DAE,DAE+FT,SCARF+FT REV_TAG=CC_SSL_s102 DPNSA_SEEDS=102   | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA_s103               | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA REV_TAG=CC_DP-NSA_s103 DPNSA_SEEDS=103             | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA+DAE_s103           | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA+DAE REV_TAG=CC_DP-NSA+DAE_s103 DPNSA_SEEDS=103     | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA+SCARF_s103         | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA+SCARF REV_TAG=CC_DP-NSA+SCARF_s103 DPNSA_SEEDS=103 | experiments/exp16_pretrain_ssl.py
+0.8   | exp16_CC_SSL_s103                  | REV_DATASETS=CreditCard EXP16_METHODS=DAE,DAE+FT,SCARF+FT REV_TAG=CC_SSL_s103 DPNSA_SEEDS=103   | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA_s104               | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA REV_TAG=CC_DP-NSA_s104 DPNSA_SEEDS=104             | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA+DAE_s104           | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA+DAE REV_TAG=CC_DP-NSA+DAE_s104 DPNSA_SEEDS=104     | experiments/exp16_pretrain_ssl.py
+1.2   | exp16_CC_DP-NSA+SCARF_s104         | REV_DATASETS=CreditCard EXP16_METHODS=DP-NSA+SCARF REV_TAG=CC_DP-NSA+SCARF_s104 DPNSA_SEEDS=104 | experiments/exp16_pretrain_ssl.py
+0.8   | exp16_CC_SSL_s104                  | REV_DATASETS=CreditCard EXP16_METHODS=DAE,DAE+FT,SCARF+FT REV_TAG=CC_SSL_s104 DPNSA_SEEDS=104   | experiments/exp16_pretrain_ssl.py
+
+# ---- M7: additional ADBench datasets (needs: python scripts/download_adbench.py)
+# exp1 protocol (Table 3) on the four; scarcity sweep (exp10) on the three that are not huge.
+0.6   | exp1_InternetAds                   | EXP1_DATASETS=InternetAds EXP1_TAG=InternetAds                                                  | experiments/exp1_benchmark.py
+0.6   | exp1_Speech                        | EXP1_DATASETS=Speech EXP1_TAG=Speech                                                            | experiments/exp1_benchmark.py
+1.5   | exp1_Backdoor                      | EXP1_DATASETS=Backdoor EXP1_METHODS=DP-NSA,DeepSVDD,DeepMS-SVDD,ContrastiveAE,iForest,XGBoost,TabularResNet,DeepSAD,DevNet EXP1_TAG=Backdoor | experiments/exp1_benchmark.py
+2.5   | exp1_Census_DPNSA                  | EXP1_DATASETS=Census EXP1_METHODS=DP-NSA EXP1_TAG=Census_DPNSA                                  | experiments/exp1_benchmark.py
+2.0   | exp1_Census_sup                    | EXP1_DATASETS=Census EXP1_METHODS=XGBoost,TabularResNet,DeepSAD,DevNet EXP1_TAG=Census_sup      | experiments/exp1_benchmark.py
+1.5   | exp1_Census_unsup                  | EXP1_DATASETS=Census EXP1_METHODS=DeepSVDD,DeepMS-SVDD,ContrastiveAE,iForest EXP1_TAG=Census_unsup | experiments/exp1_benchmark.py
+# Label-scarcity sweep on the new datasets with the corrected protocol of exp10
+1.5   | exp10_InternetAds                  | EXP10_DATASETS=InternetAds EXP10_TAG=InternetAds                                                | experiments/exp10_matched_tuning.py
+1.5   | exp10_Speech                       | EXP10_DATASETS=Speech EXP10_TAG=Speech                                                          | experiments/exp10_matched_tuning.py
+2.5   | exp10_Backdoor_DP-NSA              | EXP10_DATASETS=Backdoor EXP10_METHODS=DP-NSA EXP10_TAG=Backdoor_DP-NSA                          | experiments/exp10_matched_tuning.py
+0.5   | exp10_Backdoor_XGBoost             | EXP10_DATASETS=Backdoor EXP10_METHODS=XGBoost EXP10_TAG=Backdoor_XGBoost                        | experiments/exp10_matched_tuning.py
+2.0   | exp10_Backdoor_TabularResNet       | EXP10_DATASETS=Backdoor EXP10_METHODS=TabularResNet EXP10_TAG=Backdoor_TabularResNet            | experiments/exp10_matched_tuning.py
+2.5   | exp10_Backdoor_DeepSAD             | EXP10_DATASETS=Backdoor EXP10_METHODS=DeepSAD EXP10_TAG=Backdoor_DeepSAD                        | experiments/exp10_matched_tuning.py
+# OCSVM is quadratic in N: on Backdoor (57k train) and Census (180k) it is slow; it runs last
+# (weight 0.1) so it never delays the rest, and can be killed without losing anything else.
+0.1   | exp1_Backdoor_OCSVM                | EXP1_DATASETS=Backdoor EXP1_METHODS=OCSVM EXP1_TAG=Backdoor_OCSVM                               | experiments/exp1_benchmark.py
+0.1   | exp1_Census_OCSVM                  | EXP1_DATASETS=Census EXP1_METHODS=OCSVM EXP1_TAG=Census_OCSVM                                   | experiments/exp1_benchmark.py

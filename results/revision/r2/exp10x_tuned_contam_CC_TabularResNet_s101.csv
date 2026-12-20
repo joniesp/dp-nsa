@@ -1,0 +1,3 @@
+Dataset,Frac,Seed,n_anom_train,n_anom_cal,d_in,Error,n_unlab_anom_train,Contam,PLE,GroupSplit,Method,Config,n_configs,seconds,AUROC,AUPRC,TPR_FPR1,TPR_FPR5
+CreditCard,0.1,101,30,10,29,,265,1,0,0,TabularResNet,"{'lr': 0.0003, 'hidden_dim': 128}",3,1213.7299225330353,0.9799932599657759,0.6756832052971012,0.8775510204081632,0.9285714285714286
+CreditCard,0.01,101,5,5,29,,290,1,0,0,TabularResNet,"{'lr': 0.0003, 'hidden_dim': 128}",3,1020.910890340805,0.9568691643793139,0.6469194210970853,0.8367346938775511,0.9081632653061225

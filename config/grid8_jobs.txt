@@ -1,0 +1,27 @@
+# Revision: DP-NSA with an 8-configuration search (same size as XGBoost) on the exp10 protocol.
+# Run: nohup python scripts/run_queue.py config/grid8_jobs.txt --parallel 10 --gpus 0 > logs/queue_grid8.log 2>&1 &
+1.0   | g8_Annthyroid                  | EXP10_DATASETS=Annthyroid EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Annthyroid               | experiments/exp10_matched_tuning.py
+1.0   | g8_Arrhythmia                  | EXP10_DATASETS=Arrhythmia EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Arrhythmia               | experiments/exp10_matched_tuning.py
+1.0   | g8_Cardio                      | EXP10_DATASETS=Cardio EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Cardio                       | experiments/exp10_matched_tuning.py
+1.0   | g8_ECG5000                     | EXP10_DATASETS=ECG5000 EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_ECG5000                     | experiments/exp10_matched_tuning.py
+1.0   | g8_Ionosphere                  | EXP10_DATASETS=Ionosphere EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Ionosphere               | experiments/exp10_matched_tuning.py
+1.0   | g8_Mammography                 | EXP10_DATASETS=Mammography EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Mammography             | experiments/exp10_matched_tuning.py
+1.0   | g8_Musk                        | EXP10_DATASETS=Musk EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Musk                           | experiments/exp10_matched_tuning.py
+1.0   | g8_Satimage                    | EXP10_DATASETS=Satimage EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Satimage                   | experiments/exp10_matched_tuning.py
+1.0   | g8_InternetAds                 | EXP10_DATASETS=InternetAds EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_InternetAds             | experiments/exp10_matched_tuning.py
+1.0   | g8_Speech                      | EXP10_DATASETS=Speech EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Speech                       | experiments/exp10_matched_tuning.py
+3.4   | g8_CC_s100                     | EXP10_DATASETS=CreditCard EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_CC_s100 DPNSA_SEEDS=100  | experiments/exp10_matched_tuning.py
+0.8   | g8_Shuttle_s100                | EXP10_DATASETS=Shuttle EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Shuttle_s100 DPNSA_SEEDS=100 | experiments/exp10_matched_tuning.py
+1.2   | g8_Backdoor_s100               | EXP10_DATASETS=Backdoor EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Backdoor_s100 DPNSA_SEEDS=100 | experiments/exp10_matched_tuning.py
+3.4   | g8_CC_s101                     | EXP10_DATASETS=CreditCard EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_CC_s101 DPNSA_SEEDS=101  | experiments/exp10_matched_tuning.py
+0.8   | g8_Shuttle_s101                | EXP10_DATASETS=Shuttle EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Shuttle_s101 DPNSA_SEEDS=101 | experiments/exp10_matched_tuning.py
+1.2   | g8_Backdoor_s101               | EXP10_DATASETS=Backdoor EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Backdoor_s101 DPNSA_SEEDS=101 | experiments/exp10_matched_tuning.py
+3.4   | g8_CC_s102                     | EXP10_DATASETS=CreditCard EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_CC_s102 DPNSA_SEEDS=102  | experiments/exp10_matched_tuning.py
+0.8   | g8_Shuttle_s102                | EXP10_DATASETS=Shuttle EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Shuttle_s102 DPNSA_SEEDS=102 | experiments/exp10_matched_tuning.py
+1.2   | g8_Backdoor_s102               | EXP10_DATASETS=Backdoor EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Backdoor_s102 DPNSA_SEEDS=102 | experiments/exp10_matched_tuning.py
+3.4   | g8_CC_s103                     | EXP10_DATASETS=CreditCard EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_CC_s103 DPNSA_SEEDS=103  | experiments/exp10_matched_tuning.py
+0.8   | g8_Shuttle_s103                | EXP10_DATASETS=Shuttle EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Shuttle_s103 DPNSA_SEEDS=103 | experiments/exp10_matched_tuning.py
+1.2   | g8_Backdoor_s103               | EXP10_DATASETS=Backdoor EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Backdoor_s103 DPNSA_SEEDS=103 | experiments/exp10_matched_tuning.py
+3.4   | g8_CC_s104                     | EXP10_DATASETS=CreditCard EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_CC_s104 DPNSA_SEEDS=104  | experiments/exp10_matched_tuning.py
+0.8   | g8_Shuttle_s104                | EXP10_DATASETS=Shuttle EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Shuttle_s104 DPNSA_SEEDS=104 | experiments/exp10_matched_tuning.py
+1.2   | g8_Backdoor_s104               | EXP10_DATASETS=Backdoor EXP10_METHODS=DP-NSA-grid8 EXP10_TAG=g8_Backdoor_s104 DPNSA_SEEDS=104 | experiments/exp10_matched_tuning.py

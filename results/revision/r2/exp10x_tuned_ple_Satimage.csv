@@ -1,0 +1,15 @@
+Dataset,Frac,Seed,n_anom_train,n_anom_cal,d_in,Error,n_unlab_anom_train,Contam,PLE,GroupSplit,Method,Config,n_configs,seconds,AUROC,AUPRC,TPR_FPR1,TPR_FPR5
+Satimage,1.0,100,43,14,568,,0,0,1,0,DP-NSA (grid8),"{'k': 1, 'q': 0.8, 'alpha': 0.01}",8.0,40.84871172904968,0.9995640802092416,0.9761904761904763,1.0,1.0
+Satimage,1.0,100,43,14,568,,0,0,1,0,"DP-NSA (grid8, self-only)","{'k': 1, 'q': 0.8, 'alpha': 0.01}",8.0,40.84871172904968,0.9995018059534189,0.974025974025974,1.0,1.0
+Satimage,1.0,101,43,14,568,RuntimeError: mat1 and mat2 shapes cannot be multiplied (870x569 and 568x128),0,0,1,0,DP-NSA-grid8,,,0.05060553550720215,,,,
+Satimage,1.0,102,43,14,568,,0,0,1,0,DP-NSA (grid8),"{'k': 3, 'q': 0.8, 'alpha': 0.1}",8.0,49.27691626548767,0.9809440777182713,0.9316964285714286,0.9285714285714286,0.9285714285714286
+Satimage,1.0,102,43,14,568,,0,0,1,0,"DP-NSA (grid8, self-only)","{'k': 1, 'q': 0.8, 'alpha': 0.1}",8.0,49.27691626548767,0.999813177232532,0.9873949579831932,1.0,1.0
+Satimage,1.0,103,43,14,568,RuntimeError: mat1 and mat2 shapes cannot be multiplied (870x570 and 568x128),0,0,1,0,DP-NSA-grid8,,,0.043380022048950195,,,,
+Satimage,1.0,104,43,14,568,RuntimeError: mat1 and mat2 shapes cannot be multiplied (870x569 and 568x128),0,0,1,0,DP-NSA-grid8,,,0.04633522033691406,,,,
+Satimage,0.01,100,5,5,568,,0,0,1,0,DP-NSA (grid8),"{'k': 3, 'q': 0.8, 'alpha': 0.1}",8.0,48.33714270591736,0.9858014696724374,0.9327036599763873,0.9285714285714286,0.9285714285714286
+Satimage,0.01,100,5,5,568,,0,0,1,0,"DP-NSA (grid8, self-only)","{'k': 3, 'q': 0.8, 'alpha': 0.01}",8.0,48.33714270591736,0.998941337651015,0.9608294930875576,0.9285714285714286,1.0
+Satimage,0.01,101,5,5,568,RuntimeError: mat1 and mat2 shapes cannot be multiplied (860x569 and 568x128),0,0,1,0,DP-NSA-grid8,,,0.032297611236572266,,,,
+Satimage,0.01,102,5,5,568,,0,0,1,0,DP-NSA (grid8),"{'k': 1, 'q': 0.8, 'alpha': 0.01}",8.0,33.9747428894043,0.9447627350853156,0.9245804988662132,0.9285714285714286,0.9285714285714286
+Satimage,0.01,102,5,5,568,,0,0,1,0,"DP-NSA (grid8, self-only)","{'k': 1, 'q': 0.8, 'alpha': 0.01}",8.0,33.9747428894043,0.9999377257441773,0.9952380952380953,1.0,1.0
+Satimage,0.01,103,5,5,568,RuntimeError: mat1 and mat2 shapes cannot be multiplied (860x570 and 568x128),0,0,1,0,DP-NSA-grid8,,,0.03339219093322754,,,,
+Satimage,0.01,104,5,5,568,RuntimeError: mat1 and mat2 shapes cannot be multiplied (860x569 and 568x128),0,0,1,0,DP-NSA-grid8,,,0.031464576721191406,,,,

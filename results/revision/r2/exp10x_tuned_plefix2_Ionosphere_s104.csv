@@ -1,0 +1,5 @@
+Dataset,Frac,Seed,n_anom_train,n_anom_cal,d_in,Error,n_unlab_anom_train,Contam,PLE,GroupSplit,Method,Config,n_configs,seconds,AUROC,AUPRC,TPR_FPR1,TPR_FPR5
+Ionosphere,1.0,104,76,25,446,,0,0,1,0,DP-NSA (grid8),"{'k': 3, 'q': 0.8, 'alpha': 0.01}",8,67.0531485080719,0.9965217391304348,0.9944827586206899,0.96,0.96
+Ionosphere,1.0,104,76,25,446,,0,0,1,0,"DP-NSA (grid8, self-only)","{'k': 1, 'q': 0.8, 'alpha': 0.1}",8,67.0531485080719,0.9947826086956522,0.9905543168586648,0.84,1.0
+Ionosphere,0.01,104,5,5,446,,0,0,1,0,DP-NSA (grid8),"{'k': 3, 'q': 0.8, 'alpha': 0.1}",8,59.976176738739014,0.9295652173913043,0.9131037270339066,0.68,0.76
+Ionosphere,0.01,104,5,5,446,,0,0,1,0,"DP-NSA (grid8, self-only)","{'k': 1, 'q': 0.95, 'alpha': 0.1}",8,59.976176738739014,0.9904347826086957,0.984770114942529,0.88,0.92

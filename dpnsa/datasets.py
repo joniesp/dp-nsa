@@ -55,7 +55,15 @@ EXPECTED = {
 # Splits
 # =============================================================================
 def make_splits(df: pd.DataFrame, test_frac=0.2, calib_frac=0.2, seed=SEED):
-    """Stratified train/calibration/test splits; `seed` changes the partition."""
+    """Stratified train/calibration/test splits; `seed` changes the partition.
+
+    With DPNSA_GROUP_SPLIT=1 the split is duplicate-aware (revision, reviewer 2,
+    comment 8): records with identical feature vectors form one group and every
+    group falls in a single partition, so no test record has an exact copy in
+    training or calibration. Groups are stratified by their label (a group with
+    any anomalous record counts as anomalous)."""
+    if os.environ.get("DPNSA_GROUP_SPLIT", "0") == "1":
+        return make_group_splits(df, test_frac, calib_frac, seed)
     y = df["Class"].values
 
     sss1 = StratifiedShuffleSplit(n_splits=1, test_size=test_frac, random_state=seed)
@@ -71,6 +79,24 @@ def make_splits(df: pd.DataFrame, test_frac=0.2, calib_frac=0.2, seed=SEED):
     df_cal = df_trval.iloc[cal_idx].reset_index(drop=True)
 
     return df_tr, df_cal, df_te
+
+
+def make_group_splits(df: pd.DataFrame, test_frac=0.2, calib_frac=0.2, seed=SEED):
+    """Duplicate-aware version of make_splits (see its docstring)."""
+    feats = df.drop(columns=["Class"])
+    gid = pd.util.hash_pandas_object(feats.round(10), index=False).values
+    codes, uniq = pd.factorize(gid)
+    glab = pd.Series(df["Class"].values).groupby(codes).max().values
+    g = np.arange(len(uniq))
+    sss1 = StratifiedShuffleSplit(n_splits=1, test_size=test_frac, random_state=seed)
+    g_trval, g_te = next(sss1.split(np.zeros(len(g)), glab))
+    sss2 = StratifiedShuffleSplit(n_splits=1, test_size=calib_frac / (1.0 - test_frac),
+                                  random_state=seed)
+    i_tr, i_cal = next(sss2.split(np.zeros(len(g_trval)), glab[g_trval]))
+    part = np.empty(len(g), dtype=int)
+    part[g_trval[i_tr]], part[g_trval[i_cal]], part[g_te] = 0, 1, 2
+    rows = part[codes]
+    return tuple(df[rows == k].reset_index(drop=True) for k in (0, 1, 2))
 
 
 # =============================================================================

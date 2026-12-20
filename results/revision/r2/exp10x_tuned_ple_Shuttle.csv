@@ -1,0 +1,13 @@
+Dataset,Frac,Seed,n_anom_train,n_anom_cal,d_in,Error,n_unlab_anom_train,Contam,PLE,GroupSplit,Method,Config,n_configs,seconds,AUROC,AUPRC,TPR_FPR1,TPR_FPR5
+Shuttle,1.0,100,2107,702,83,,0,0,1,0,DP-NSA (grid8),"{'k': 1, 'q': 0.95, 'alpha': 0.1}",8.0,279.75318145751953,0.9976043754284597,0.9940543798327554,0.9943019943019943,0.9943019943019943
+Shuttle,1.0,100,2107,702,83,,0,0,1,0,"DP-NSA (grid8, self-only)","{'k': 1, 'q': 0.95, 'alpha': 0.1}",8.0,279.75318145751953,0.9981963293544781,0.9953075477498798,0.9914529914529915,0.9943019943019943
+Shuttle,1.0,101,2107,702,83,RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x84 and 83x128),0,0,1,0,DP-NSA-grid8,,,0.08871102333068848,,,,
+Shuttle,1.0,102,2107,702,83,RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x84 and 83x128),0,0,1,0,DP-NSA-grid8,,,0.08521604537963867,,,,
+Shuttle,1.0,103,2107,702,83,RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x84 and 83x128),0,0,1,0,DP-NSA-grid8,,,0.09151864051818848,,,,
+Shuttle,1.0,104,2107,702,83,RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x84 and 83x128),0,0,1,0,DP-NSA-grid8,,,0.09090113639831543,,,,
+Shuttle,0.01,100,21,7,83,,0,0,1,0,DP-NSA (grid8),"{'k': 1, 'q': 0.8, 'alpha': 0.1}",8.0,299.9819004535675,0.9884421347461487,0.9822392324647917,0.9786324786324786,0.9786324786324786
+Shuttle,0.01,100,21,7,83,,0,0,1,0,"DP-NSA (grid8, self-only)","{'k': 3, 'q': 0.8, 'alpha': 0.01}",8.0,299.9819004535675,0.9885546200527555,0.9823113903886731,0.9786324786324786,0.9786324786324786
+Shuttle,0.01,101,21,7,83,RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x84 and 83x128),0,0,1,0,DP-NSA-grid8,,,0.09513378143310547,,,,
+Shuttle,0.01,102,21,7,83,RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x84 and 83x128),0,0,1,0,DP-NSA-grid8,,,0.08910441398620605,,,,
+Shuttle,0.01,103,21,7,83,RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x84 and 83x128),0,0,1,0,DP-NSA-grid8,,,0.08877849578857422,,,,
+Shuttle,0.01,104,21,7,83,RuntimeError: mat1 and mat2 shapes cannot be multiplied (1024x84 and 83x128),0,0,1,0,DP-NSA-grid8,,,0.08579230308532715,,,,

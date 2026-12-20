@@ -35,7 +35,8 @@ DS_ORDER = ["CreditCard", "Satimage", "Mammography", "Musk", "Shuttle",
 DS_SHORT = {"CreditCard": "CredC", "Satimage": "Sati", "Mammography": "Mammo",
             "Musk": "Musk", "Shuttle": "Shutt", "Annthyroid": "Annth",
             "Arrhythmia": "Arrhy", "Cardio": "Cardio", "Ionosphere": "Iono",
-            "ECG5000": "ECG"}
+            "ECG5000": "ECG", "Backdoor": "Backd", "Census": "Census",
+            "InternetAds": "IAds", "Speech": "Speech"}
 
 DS_FULL = {"Cardio": "Cardiotocography"}
 
@@ -128,6 +129,14 @@ def texp(p):
     return f"{p:.3f}"
 
 
+def stack(name):
+    """Two-line column header for long method names (one-column tables)."""
+    if " " not in name or name.startswith("DP-NSA"):
+        return name
+    a, b = name.split(" ", 1)
+    return f"\\begin{{tabular}}[b]{{@{{}}r@{{}}}}{a}\\\\{b}\\end{{tabular}}"
+
+
 def order_ds(idx):
     return [d for d in DS_ORDER if d in idx] + \
            [d for d in idx if d not in DS_ORDER]
@@ -170,34 +179,51 @@ def tabla1():
     D_EFF = {"Arrhythmia": 262, "Ionosphere": 33}
     t.index = [NORM.get(str(i).lower(), i) for i in t.index]
 
+    # datasets added in the revision (ADBench), when their files are present
+    try:
+        from dpnsa.datasets_extra import ADBENCH_FILES, load_adbench_df
+        for name in ADBENCH_FILES:
+            try:
+                df = load_adbench_df(name)
+            except FileNotFoundError:
+                continue
+            feats = df.drop(columns=["Class"])
+            d_eff = int((feats.nunique() > 1).sum())
+            D_EFF[name] = d_eff
+            t.loc[name, ["N", "d", "n_anom", "rho_pct"]] = [
+                len(df), d_eff, int(df.Class.sum()), 100 * df.Class.mean()]
+    except ImportError:
+        pass
+
     body = []
-    for ds in order_ds(t.index):
+    for ds in sorted(t.index, key=lambda x: t.loc[x, "rho_pct"]):
         r = t.loc[ds]
         d = D_EFF.get(ds, int(r["d"]))
         nd = r["N"] / d
         n_t = f"{int(r['N']):,}".replace(",", "{,}")
+        d_t = f"{d:,}".replace(",", "{,}")
         a_t = f"{int(r['n_anom']):,}".replace(",", "{,}")
         nd_t = f"{nd:,.0f}".replace(",", "{,}") if nd >= 10 else f"{nd:.1f}"
-        body.append(f"{DS_FULL.get(ds, ds)} & {n_t} & {d} & {nd_t} & "
+        body.append(f"{DS_FULL.get(ds, ds)} & {n_t} & {d_t} & {nd_t} & "
                     f"{a_t} & {r['rho_pct']:.2f} \\\\")
-        mac(f"N{key(ds)}", int(r["N"]), "{:d}")
-        mac(f"Dim{key(ds)}", d, "{:d}")
+        mac(f"N{key(ds)}", n_t, "{}")   # with the thousands separator of the table
+        mac(f"Dim{key(ds)}", d_t, "{}")
         mac(f"Rho{key(ds)}", r["rho_pct"], "{:.2f}")
-        mac(f"NoverD{key(ds)}", nd, "{:.0f}" if nd >= 10 else "{:.1f}")
-        mac(f"NAnom{key(ds)}", int(r["n_anom"]), "{:d}")
+        mac(f"NoverD{key(ds)}", nd_t, "{}")
+        mac(f"NAnom{key(ds)}", a_t, "{}")
+
+    # dataset characteristics for the analyses that need them (make_revision_tables.py)
+    pd.DataFrame([dict(Dataset=ds, N=int(t.loc[ds, "N"]), d=D_EFF.get(ds, int(t.loc[ds, "d"])),
+                       n_anom=int(t.loc[ds, "n_anom"]), rho=t.loc[ds, "rho_pct"] / 100)
+                  for ds in t.index]).to_csv(os.path.join(OUT, "dataset_stats.csv"), index=False)
 
     write("tabla1_datasets.tex", header("TABLE 1", "build_table1()") +
-          "\\begin{table}[!htbp]\n\\centering\n"
-          "\\caption{Characteristics of the benchmark datasets, ordered by "
-          "contamination rate. $N$: number of samples; $d_{in}$: input "
-          "dimensionality after removing constant columns; $n_{anom}$: number "
-          "of anomalous instances; $\\rho$: contamination rate. Each dataset "
-          "is partitioned $60/20/20$. Values are computed programmatically "
-          "and verified against the reference ratios of the ODDS repository.}\n"
+          "\\begin{table}[t]\n\\centering\n"
+          "\\caption{Characteristics of the benchmark datasets, ordered by contamination rate. $N$: number of samples; $d$: input dimensionality after removing constant columns; $N/d$: ratio governing the conditioning of the covariance estimate; $n_{anom}$: number of anomalous instances; $\\rho$: contamination rate. Each dataset is partitioned $60/20/20$ into training, calibration and test subsets. Values are computed programmatically by the data pipeline; for the 10 original datasets they are verified against the reference ratios of the ODDS repository.}\n"
           "\\label{tab:datasets}\n\\footnotesize\n"
           "\\setlength{\\tabcolsep}{5pt}\n\\begin{tabular}{lrrrrr}\n\\toprule\n"
-          "\\textbf{Dataset} & \\textbf{$N$} & \\textbf{$d_{in}$} & "
-          "\\textbf{$N/d_{in}$} & \\textbf{$n_{anom}$} & "
+          "\\textbf{Dataset} & \\textbf{$N$} & \\textbf{$d$} & "
+          "\\textbf{$N/d$} & \\textbf{$n_{anom}$} & "
           "\\textbf{$\\rho$ (\\%)} \\\\\n\\midrule\n"
           + "\n".join(body) +
           "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n")
@@ -212,7 +238,7 @@ def tabla3():
     rho = df.groupby("Dataset")["rho_test"].first()
 
     # Datasets and methods come from the data: a missing one is reported, not fatal.
-    dss = order_ds(rho.index)
+    dss = sorted(order_ds(rho.index), key=lambda d: rho[d])  # by contamination, as Table 1
     faltan = [d for d in DS_ORDER if d not in dss]
     if faltan:
         WARN.append(f"Table 3: datasets missing in exp1: {faltan}")
@@ -258,20 +284,21 @@ def tabla3():
     colspec = "l" + "r" * len(dss) + "c"
 
     write("tabla3_benchmark.tex", header("TABLE 3", "exp1") +
-          "\\begin{table}[!htbp]\n\\centering\n"
-          "\\caption{Benchmark results. Each cell is the mean over five seeds; "
+          "\\begin{table*}[t]\n\\centering\n"
+          "\\caption{Benchmark results. Each cell is the mean over 5 seeds; "
           "the last column reports the mean rank. Best value per column in "
           "bold. The contamination rate in the header is that of the test "
           "partition. The baseline AUPRC of a random ranker equals $\\rho$, so "
           "values are not comparable across columns.}\n"
           "\\label{tab:benchmark}\n\\footnotesize\n"
           "\\setlength{\\tabcolsep}{3.2pt}\n"
+          "\\resizebox{\\textwidth}{!}{%\n"
           f"\\begin{{tabular}}{{{colspec}}}\n\\toprule\n"
           + hdr + "\n" + rho_row + "\n\\midrule\n"
           + panels[0] + "\n\\midrule\n" + panels[1] +
-          "\n\\bottomrule\n\\end{tabular}\n\n\\vspace{0.4em}\n"
+          "\n\\bottomrule\n\\end{tabular}}\n\n\\vspace{0.4em}\n"
           "{\\footnotesize Mean standard deviation across seeds (AUPRC): "
-          + MACROS["SdNote"] + ".}\n\\end{table}\n")
+          + MACROS["SdNote"] + ".}\n\\end{table*}\n")
 
     m = df.groupby(["Dataset", "Method"])["AUPRC"].mean().unstack().loc[dss]
     ref = "DP-NSA"
@@ -300,7 +327,7 @@ def tabla3():
         for meth in cost.index:
             mac(f"Lat{key(meth)}", cost.loc[meth, lat[0]], "{:.4f}")
             mac(f"Mem{key(meth)}", cost.loc[meth, "Memory_MB"], "{:.0f}")
-        mac("Throughput", 1000.0 / cost.loc["DP-NSA", lat[0]], "{:,.0f}")
+        mac("Throughput", f"{1000.0 / cost.loc['DP-NSA', lat[0]]:,.0f}".replace(",", "{,}"), "{}")
 
     sp = df[df.Method == "DP-NSA"].groupby("Dataset")[
         ["d_in", "d_lat", "r_eff_mean", "r_ratio"]].mean().dropna()
@@ -374,10 +401,10 @@ def tabla4():
                          f"{pv:.3f} & Supported \\\\"]
 
     write("tabla4_ablacion.tex", header("TABLE 4", "exp2") +
-          "\\begin{table}[!htbp]\n\\centering\n"
+          "\\begin{table*}[t]\n\\centering\n"
           "\\caption{Ablation of the architecture. Each row reports the "
           "difference in AUPRC between a variant and the full model, averaged "
-          "over the ten datasets, with the win--loss count and the Wilcoxon "
+          "over the 10 original datasets, with the win--loss count and the Wilcoxon "
           f"$p$-value corrected by Holm over the family of {len(variants)} "
           "comparisons. A positive difference indicates that the variant "
           "outperforms the full model. The geometry block uses $K=1$ for both "
@@ -386,7 +413,7 @@ def tabla4():
           "\\textbf{Variant} & \\textbf{$\\Delta$ AUPRC} & \\textbf{W--L} & "
           "\\textbf{$p_{\\text{Holm}}$} & \\textbf{Verdict} \\\\\n\\midrule\n"
           + "\n".join(lines) + "\n" + "\n".join(geo_lines) +
-          "\n\\bottomrule\n\\end{tabular}\n\\end{table}\n")
+          "\n\\bottomrule\n\\end{tabular}\n\\end{table*}\n")
 
     if {"Full", "OneClass"} <= set(piv.columns):
         e = piv["Full"] - piv["OneClass"]
@@ -446,17 +473,17 @@ def tabla5(top=5):
 
     cols = "l" + "r" * len(metodos)
     hdr = ("\\textbf{Variable} & "
-           + " & ".join(f"\\textbf{{{m}}}" for m in metodos) + " \\\\")
+           + " & ".join(f"\\textbf{{{stack(m)}}}" for m in metodos) + " \\\\")
 
     write("tabla5_saliencia.tex", header("TABLE 5", "exp9_saliencia_control") +
-          "\\begin{table}[!htbp]\n\\centering\n"
+          "\\begin{table}[t]\n\\centering\n"
           f"\\caption{{Attribution differential on Cardiotocography: mean "
           f"attribution over anomalous instances minus mean attribution over "
           f"normal ones, normalized within each instance. A positive value "
           f"indicates an attribute weighted more heavily when the instance is "
           f"rejected. The {top} attributes with the largest and smallest "
           f"differential under the geometric score are shown, with the "
-          f"corresponding values for two alternative attribution methods "
+          f"corresponding values for 2 alternative attribution methods "
           f"computed over the same partition.}}\n"
           "\\label{tab:saliency}\n\\small\n"
           f"\\begin{{tabular}}{{{cols}}}\n\\toprule\n"
@@ -596,8 +623,17 @@ def cifras_sensibilidad():
 def escribir_macros():
     lines = [header("NUMBERS QUOTED IN THE TEXT", "all result CSVs"),
              "% Usage: \"loses \\dpDegradXGBoost\\% of its AUPRC\"\n\n"]
+    words = dict(zip("0123456789", ["Zero", "One", "Two", "Three", "Four", "Five",
+                                    "Six", "Seven", "Eight", "Nine"]))
+    seen = {}
     for k in sorted(MACROS):
-        lines.append(f"\\newcommand{{\\dp{k}}}{{{MACROS[k]}}}\n")
+        # a LaTeX command name holds letters only: digits become words, the rest goes
+        name = "".join(words.get(c, c) for c in k)
+        name = "".join(c for c in name if c.isalpha())
+        if name in seen and seen[name] != k:
+            raise ValueError(f"macro name clash: {k} and {seen[name]} -> {name}")
+        seen[name] = k
+        lines.append(f"\\newcommand{{\\dp{name}}}{{{MACROS[k]}}}\n")
     write("cifras.tex", "".join(lines))
     print(f"       {len(MACROS)} macros")
 
