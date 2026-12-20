@@ -1,7 +1,7 @@
 """Final regeneration of every table, figure and in-text number of the revised paper, on the
 server (where all datasets are available).
 
-    python scripts/final_tables.py --frozen results/runs/frozen_20261204 [--out paper_final]
+    python scripts/final_tables.py --frozen results/frozen_20261204 [--out paper_final]
 
 Steps (each one stops on error):
  1. analysis/build_revision_results.py  frozen set -> results/revision (checks SHA256)

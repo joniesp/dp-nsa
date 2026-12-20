@@ -1,0 +1,18 @@
+Merged 33 files -> /home/jonatan/dp-nsa/results/runs/exp16_pretrain_ssl_results.csv  (1200 rows)
+
+=== Mean AUPRC per fraction ===
+Method     DAE  DAE+FT  DP-NSA  DP-NSA+DAE  DP-NSA+SCARF  SCARF+FT
+Frac                                                              
+1.00    0.3247  0.8213  0.8094      0.7980        0.8055    0.8221
+0.25    0.3247  0.7786  0.7866      0.7701        0.7579    0.7659
+0.05    0.3247  0.7139  0.7445      0.7127        0.7185    0.7050
+0.01    0.3247  0.6878  0.7371      0.7060        0.7080    0.6761
+
+=== DP-NSA variants: self-only AUPRC and spread across clones ===
+       AUPRC_self_only                         clone_AUPRC_std                        
+Method          DP-NSA DP-NSA+DAE DP-NSA+SCARF          DP-NSA DP-NSA+DAE DP-NSA+SCARF
+Frac                                                                                  
+1.00            0.7491     0.7410       0.7523          0.0234      0.023       0.0280
+0.25            0.7567     0.7437       0.7397          0.0268      0.023       0.0321
+0.05            0.7267     0.7070       0.7226          0.0289      0.036       0.0390
+0.01            0.7362     0.7074       0.7158          0.0226      0.038       0.0402

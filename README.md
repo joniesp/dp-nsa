@@ -78,7 +78,7 @@ Before a long run, `scripts/smoke_test.sh` runs every experiment on Ionosphere w
 
 ## Citation
 
-See `CITATION.cff`. The archived release has a DOI on Zenodo: [DOI added at release].
+See `CITATION.cff`. The archived release has a DOI on Zenodo: [10.5281/zenodo.23695241](https://doi.org/10.5281/zenodo.23695241).
 
 ## License
 
@@ -128,14 +128,14 @@ environment variables and written to `exp10x_*` files:
 ### Regenerating the revised paper
 
 ```bash
-python analysis/build_revision_results.py --frozen results/runs/frozen_20261204   # -> results/revision/
-python scripts/final_tables.py --frozen results/runs/frozen_20261204               # every table, figure and macro
+python analysis/build_revision_results.py --frozen results/frozen_20261204   # -> results/revision/
+python scripts/final_tables.py --frozen results/frozen_20261204               # every table, figure and macro
 python -m pytest tests                                                             # compares with the manuscript
 ```
 
 `results/revision/` (in the repository) is the result set of the revised paper and
 `results/revision/r2/` the second-round runs, with SHA256 sums; the frozen per-run set
-`frozen_20261204` is archived on Zenodo. `tests/reference/` holds the tables of the
+of the revision is `results/frozen_20261204/`, with its SHA256 sums. `tests/reference/` holds the tables of the
 revised manuscript and `tests/reference_submitted/` those of the submitted version,
 which `results/paper/` still reproduces.
 

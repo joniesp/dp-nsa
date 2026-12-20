@@ -1,0 +1,35 @@
+Merged 14 files -> /home/jonatan/dp-nsa/results/runs/exp14_rank_results.csv  (200 rows)
+
+=== AUPRC and effective rank by beta ===
+      AUPRC_contrastive  AUPRC_self_only  r_eff_mean  r_ratio
+beta                                                         
+0.00             0.8094           0.7491      2.4977   0.0781
+0.01             0.8063           0.7443      2.5293   0.0790
+0.10             0.8052           0.7429      2.6416   0.0825
+1.00             0.8037           0.7240      3.8059   0.1189
+beta           0.00    0.01    0.10    1.00
+Dataset                                    
+Annthyroid   0.5526  0.5500  0.5445  0.5483
+Arrhythmia   0.7007  0.6859  0.6961  0.6596
+Cardio       0.8952  0.8949  0.8953  0.8971
+CreditCard   0.7553  0.7240  0.7136  0.7127
+ECG5000      0.9982  0.9982  0.9983  0.9986
+Ionosphere   0.9746  0.9758  0.9738  0.9744
+Mammography  0.7011  0.6914  0.6877  0.6801
+Musk         0.5907  0.6071  0.6086  0.6310
+Satimage     0.9428  0.9537  0.9518  0.9499
+Shuttle      0.9825  0.9817  0.9823  0.9848
+
+=== Linear probes on the beta = 0 latent (test AUPRC) ===
+             r_probe  var_share_top  probe_full  probe_top  probe_rest  probe_input  chance
+Dataset                                                                                    
+Annthyroid       2.0         0.9558      0.5444     0.5060      0.4912       0.5321  0.0743
+Arrhythmia       6.0         0.7648      0.5519     0.5387      0.4202       0.5189  0.1429
+Cardio           2.0         0.9567      0.8884     0.8644      0.8181       0.8548  0.2207
+CreditCard       2.0         0.9832      0.7039     0.5166      0.7435       0.7031  0.0017
+ECG5000          2.0         0.9820      0.9978     0.9974      0.9941       0.9978  0.4160
+Ionosphere       3.4         0.8829      0.8209     0.7618      0.8420       0.8461  0.3521
+Mammography      2.0         0.9878      0.6603     0.6861      0.6082       0.6281  0.0232
+Musk             2.2         0.9315      0.5016     0.4105      0.4825       0.5621  0.0310
+Satimage         3.2         0.8638      0.9403     0.9464      0.9397       0.9372  0.0121
+Shuttle          2.0         0.9626      0.9784     0.9783      0.9810       0.9782  0.0715

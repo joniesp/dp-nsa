@@ -1,0 +1,31 @@
+Merged 63 files -> /home/jonatan/dp-nsa/results/runs/exp10_tuned_results.csv  (2730 rows)
+
+=== Mean AUPRC per fraction (tuned, calibration subsampled) ===
+Method  DP-NSA  DP-NSA (grid8)  DP-NSA (grid8, self-only)  DP-NSA (self-only)  DeepSAD  TabularResNet  XGBoost
+Frac                                                                                                          
+1.00    0.7829          0.7976                     0.7338              0.7223   0.8256         0.8259   0.8316
+0.50    0.7766          0.7882                     0.7371              0.7285   0.8082         0.7984   0.8009
+0.25    0.7591          0.7592                     0.7246              0.7269   0.7850         0.7623   0.7663
+0.10    0.7279          0.7338                     0.7074              0.7114   0.7601         0.7320   0.7023
+0.05    0.7145          0.7148                     0.6985              0.6933   0.7487         0.7017   0.6769
+0.01    0.6973          0.6867                     0.6810              0.6892   0.7216         0.6508   0.6214
+
+=== Degradation 100% -> 1% ===
+  DP-NSA                 0.7829 -> 0.6973  (-10.9%)
+  DP-NSA (grid8)         0.7976 -> 0.6867  (-13.9%)
+  DP-NSA (grid8, self-only) 0.7338 -> 0.6810  (-7.2%)
+  DP-NSA (self-only)     0.7223 -> 0.6892  (-4.6%)
+  DeepSAD                0.8256 -> 0.7216  (-12.6%)
+  TabularResNet          0.8259 -> 0.6508  (-21.2%)
+  XGBoost                0.8316 -> 0.6214  (-25.3%)
+
+=== Mean wall-clock seconds per fit (search included) and configurations ===
+                           seconds  n_configs
+Method                                       
+DP-NSA                       140.4        3.0
+DP-NSA (grid8)               266.4        8.0
+DP-NSA (grid8, self-only)    266.4        8.0
+DP-NSA (self-only)           140.4        3.0
+DeepSAD                      237.7        3.0
+TabularResNet                214.5        3.0
+XGBoost                        2.6        8.0

@@ -1,0 +1,19 @@
+Merged 14 files -> /home/jonatan/dp-nsa/results/runs/exp11_convergence_results.csv  (541 rows)
+
+=== AUPRC (contrastive) by T_re ===
+T_re           5       10      20      50      100
+K_protocol                                        
+forced      0.8192  0.7845  0.8134  0.7770  0.7844
+selected    0.7891  0.7925  0.8094  0.8141  0.8131
+
+=== AUPRC (self-only) by T_re ===
+T_re           5       10      20      50      100
+K_protocol                                        
+forced      0.6168  0.6708  0.6807  0.6548  0.6597
+selected    0.6290  0.7306  0.7491  0.7537  0.7409
+
+=== Fraction of self samples reassigned per re-estimation (last 5 epochs) ===
+T_re           5       10      20      50      100
+K_protocol                                        
+forced      0.3799  0.5144  0.5176  0.6085  0.5149
+selected    0.0856  0.1794  0.1448  0.1936  0.1226

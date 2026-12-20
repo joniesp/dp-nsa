@@ -5,7 +5,6 @@
 Re-running an experiment writes to `runs/` (or to `$DPNSA_RESULTS`), never to `paper/`.
 
 `revision/` holds the result set of the revised manuscript (December 2026), assembled by
-`analysis/build_revision_results.py` from the frozen revision runs (`frozen_20261204`,
-archived on Zenodo with its SHA256 sums), and `revision/r2/` the runs added for
+`analysis/build_revision_results.py` from the frozen revision runs (`frozen_20261204/`, with its SHA256 sums), and `revision/r2/` the runs added for
 reviewers 2 and 3 (`config/r2_jobs.txt`), with `SHA256SUMS`. `paper/` is left as
 submitted.

@@ -29,9 +29,8 @@ FIGURAS = [(4, "label_scarcity"), (5, "repulsion_effect"), (6, "anisotropy_effec
 
 
 RES = ROOT / "results" / "revision"
-# The revision tables are computed from the frozen per-run set, archived on Zenodo
-# (results/runs/frozen_20261204/, see results/README.md); skipped when absent.
-FROZEN = pathlib.Path(os.environ.get("DPNSA_FROZEN", ROOT / "results" / "runs" / "frozen_20261204"))
+# The revision tables are computed from the frozen per-run set of the revision.
+FROZEN = pathlib.Path(os.environ.get("DPNSA_FROZEN", ROOT / "results" / "frozen_20261204"))
 
 RESULTADOS = ["exp1_benchmark_results.csv", "exp2_ablacion_results.csv", "exp5_sensibilidad_results.csv",
               "exp6_escasez_results.csv", "exp7_shrinkage_Arrhythmia.csv", "exp7_shrinkage_CreditCard.csv",
@@ -107,7 +106,7 @@ def test_reviewer_round_two_tables(tmp_path_factory, tabla):
 
 def test_revision_tables(tmp_path):
     if not FROZEN.exists():
-        pytest.skip("frozen revision runs not downloaded (Zenodo archive)")
+        pytest.skip("frozen revision runs not found")
     correr("make_revision_tables.py", tmp_path, "--frozen", str(FROZEN),
            DPNSA_STATS=str(RES / "dataset_stats.csv"))
     for ref in sorted(REF.glob("tab_rev_*.tex")) + [REF / "cifras_rev.tex"]:
